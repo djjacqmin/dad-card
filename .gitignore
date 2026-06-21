@@ -1,0 +1,9 @@
+# macOS clutter
+.DS_Store
+
+# Raw camera video kept locally as a backup; the page uses the .mp4
+video/IMG_1394.MOV
+
+# Full-resolution photo originals, kept locally as a backup; the page uses
+# the optimized JPEGs in photos/. Not published (keeps the repo small).
+photos-original/

@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dad &amp; Grandpa</title>
+
+  <!-- Google Fonts: a slab serif for the "brand plate" + a softer serif for body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,800;1,400&family=Oswald:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    /* ===================================================================
+     PALETTE — vintage tube radio
+     Warm walnut wood, cream radio-dial backgrounds, brass accents,
+     and a glowing amber "tube filament" highlight.
+     =================================================================== */
+    :root {
+      --wood-dark: #2a1a10;
+      --wood: #4a2f1c;
+      --wood-light: #6b4326;
+      --cream: #f3e7cf;
+      /* old radio dial face */
+      --cream-deep: #e7d4ae;
+      --brass: #b08d4f;
+      --brass-light: #d8b878;
+      --amber: #ff9e2c;
+      /* glowing tube filament */
+      --amber-soft: #ffbe6b;
+      --ink: #36251a;
+      --ink-soft: #5c4634;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Bitter", Georgia, serif;
+      color: var(--ink);
+      line-height: 1.6;
+      /* Walnut wood-grain backdrop, built from layered gradients (no images) */
+      background-color: var(--wood);
+      background-image:
+        repeating-linear-gradient(90deg,
+          rgba(0, 0, 0, 0.06) 0px,
+          rgba(0, 0, 0, 0.06) 2px,
+          rgba(255, 255, 255, 0.02) 3px,
+          rgba(0, 0, 0, 0.00) 7px,
+          rgba(0, 0, 0, 0.05) 11px),
+        repeating-linear-gradient(88deg,
+          rgba(0, 0, 0, 0.10) 0px,
+          rgba(0, 0, 0, 0.00) 40px,
+          rgba(255, 255, 255, 0.03) 80px,
+          rgba(0, 0, 0, 0.00) 130px),
+        radial-gradient(ellipse at 50% 0%, var(--wood-light), var(--wood) 55%, var(--wood-dark) 100%);
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+
+    /* ===================================================================
+     HEADER — styled like a radio's brushed-brass brand plate
+     =================================================================== */
+    header.plate {
+      margin: 24px auto 56px;
+      max-width: 760px;
+      text-align: center;
+      padding: 38px 28px 32px;
+      border-radius: 8px;
+      position: relative;
+      color: var(--cream);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(0, 0, 0, 0.18)),
+        repeating-linear-gradient(90deg,
+          #8a6c38 0px, #a9854a 2px, #c6a463 4px, #a9854a 6px, #8a6c38 8px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        inset 0 -3px 8px rgba(0, 0, 0, 0.45),
+        0 10px 26px rgba(0, 0, 0, 0.5);
+      border: 3px solid #6f5326;
+    }
+
+    /* Decorative "screws" in the corners of the brass plate */
+    header.plate::before,
+    header.plate::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      top: 14px;
+      background: radial-gradient(circle at 35% 30%, #f0dca8, #7c5e2c 70%, #4a3717);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+    }
+
+    header.plate::before {
+      left: 16px;
+    }
+
+    header.plate::after {
+      right: 16px;
+    }
+
+    .plate .eyebrow {
+      font-family: "Oswald", sans-serif;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      color: var(--amber-soft);
+      margin: 0 0 10px;
+      text-shadow: 0 0 10px rgba(255, 158, 44, 0.6);
+    }
+
+    .plate h1 {
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: clamp(2.2rem, 7vw, 4rem);
+      margin: 0;
+      color: #fbeccb;
+      text-shadow:
+        0 1px 0 rgba(0, 0, 0, 0.4),
+        0 0 18px rgba(255, 158, 44, 0.25);
+    }
+
+    .plate .sub {
+      font-style: italic;
+      color: var(--cream-deep);
+      margin: 14px 0 0;
+      font-size: 1.02rem;
+    }
+
+    /* Two little "indicator lamps" on the brand plate */
+    .lamps {
+      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .lamp {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 10px var(--amber), 0 0 2px #fff inset;
+      animation: flicker 4s infinite ease-in-out;
+    }
+
+    .lamp:nth-child(2) {
+      animation-delay: 1.3s;
+      background: var(--brass-light);
+      box-shadow: 0 0 8px var(--brass-light);
+    }
+
+    @keyframes flicker {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      48% {
+        opacity: 0.85;
+      }
+
+      50% {
+        opacity: 0.5;
+      }
+
+      52% {
+        opacity: 0.9;
+      }
+    }
+
+    /* ===================================================================
+     SECTION SCAFFOLDING — panels look like cream radio-dial cards
+     mounted on the wooden chassis.
+     =================================================================== */
+    section.panel {
+      background: var(--cream);
+      background-image:
+        radial-gradient(ellipse at 50% -20%, #fbf3df, var(--cream) 60%);
+      border-radius: 6px;
+      padding: 30px 28px 34px;
+      margin: 0 0 40px;
+      border: 1px solid rgba(74, 47, 28, 0.35);
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.6) inset,
+        0 14px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .section-title {
+      font-family: "Oswald", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 1.05rem;
+      color: var(--wood);
+      margin: 0 0 22px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--brass);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* tiny brass tuning-mark before each section title */
+    .section-title::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, var(--brass-light), var(--brass));
+      box-shadow: 0 0 6px rgba(176, 141, 79, 0.6);
+      flex: none;
+    }
+
+    /* ===================================================================
+     PHOTO GALLERY
+     -------------------------------------------------------------------
+     >>> HOW TO ADD YOUR REAL PHOTOS <<<
+     Each photo lives in a <figure class="photo">. To use a real image,
+     replace the gray placeholder <div class="ph"> with an <img>, e.g.:
+
+         <figure class="photo">
+           <img src="dad-photo-1.jpg" alt="Dad in the workshop" />
+           <figcaption>Your caption here</figcaption>
+         </figure>
+
+     Drop the image files (dad-photo-1.jpg, grandpa-photo-1.jpg, ...)
+     into this same folder. Captions are optional — leave <figcaption>
+     blank if you don't want one.
+     =================================================================== */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 20px;
+    }
+
+    figure.photo {
+      margin: 0;
+      background: #fff;
+      padding: 10px 10px 6px;
+      border: 1px solid rgba(74, 47, 28, 0.25);
+      border-radius: 4px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+      transform: rotate(var(--tilt, 0deg));
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    figure.photo:hover {
+      transform: rotate(0deg) translateY(-4px);
+      box-shadow: 0 12px 22px rgba(0, 0, 0, 0.32);
+    }
+
+    /* gentle alternating tilt, like photos pinned to a board */
+    .gallery figure.photo:nth-child(3n+1) {
+      --tilt: -1.4deg;
+    }
+
+    .gallery figure.photo:nth-child(3n+2) {
+      --tilt: 1.1deg;
+    }
+
+    .gallery figure.photo:nth-child(3n+3) {
+      --tilt: -0.6deg;
+    }
+
+    /* Placeholder block — swap the whole .ph for an <img> when ready */
+    .photo .ph {
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: "Oswald", sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+      background:
+        repeating-linear-gradient(45deg, #e9ddc4 0 12px, #e1d2b3 12px 24px);
+      border: 1px dashed var(--brass);
+      border-radius: 2px;
+      padding: 8px;
+    }
+
+    .photo img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 2px;
+      cursor: zoom-in;
+    }
+
+    .photo figcaption {
+      font-style: italic;
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+      text-align: center;
+      min-height: 1.4em;
+      /* keeps room for a caption even when blank */
+      padding: 8px 4px 2px;
+    }
+
+    /* ===================================================================
+     ABOUT / PLAQUE
+     =================================================================== */
+    .plaque {
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(0, 0, 0, 0.16)),
+        repeating-linear-gradient(90deg, #7d5e30 0, #9a7740 3px, #b8945a 6px, #9a7740 9px);
+      color: var(--cream);
+      border-radius: 6px;
+      border: 3px solid #6f5326;
+      padding: 28px 30px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.3),
+        inset 0 -3px 8px rgba(0, 0, 0, 0.4),
+        0 8px 18px rgba(0, 0, 0, 0.35);
+      position: relative;
+    }
+
+    .plaque h3 {
+      font-family: "Oswald", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      margin: 0 0 12px;
+      color: #fbeccb;
+      font-size: 1.1rem;
+    }
+
+    /* >>> Write your personal note here (replace this paragraph) <<< */
+    .plaque p {
+      margin: 0;
+      font-size: 1.05rem;
+      color: #f6e8c8;
+      text-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
+    }
+
+    /* ===================================================================
+     EASTER EGG — hidden radio tuner
+     Sits at the bottom styled as a small vintage set. Subtle "tune me"
+     glow invites interaction without shouting for attention.
+     =================================================================== */
+    .radio-wrap {
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    .radio {
+      display: inline-block;
+      width: min(100%, 520px);
+      margin: 0 auto;
+      text-align: left;
+      background:
+        linear-gradient(180deg, var(--wood-light), var(--wood) 60%, var(--wood-dark));
+      border-radius: 16px 16px 12px 12px;
+      padding: 22px 22px 20px;
+      border: 2px solid #2e1d11;
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.12),
+        inset 0 -6px 14px rgba(0, 0, 0, 0.5),
+        0 16px 34px rgba(0, 0, 0, 0.5);
+      cursor: default;
+    }
+
+    .radio-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .radio-brand {
+      font-family: "Oswald", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      font-size: 0.74rem;
+      color: var(--brass-light);
+    }
+
+    .tune-hint {
+      font-family: "Oswald", sans-serif;
+      font-size: 0.66rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--amber);
+      opacity: 0.0;
+      animation: hintPulse 3.6s ease-in-out infinite;
+    }
+
+    @keyframes hintPulse {
+
+      0%,
+      100% {
+        opacity: 0.15;
+      }
+
+      50% {
+        opacity: 0.75;
+        text-shadow: 0 0 10px rgba(255, 158, 44, 0.7);
+      }
+    }
+
+    /* The glowing dial face */
+    .dial {
+      position: relative;
+      height: 92px;
+      border-radius: 6px;
+      background:
+        linear-gradient(180deg, #fff7e4, var(--cream) 45%, var(--cream-deep));
+      border: 2px solid #5a4327;
+      box-shadow:
+        inset 0 0 18px rgba(176, 141, 79, 0.5),
+        inset 0 0 2px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+      touch-action: none;
+      /* allow horizontal drag on touch without scrolling */
+    }
+
+    /* subtle amber backlight that strengthens when a station locks in */
+    .dial::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at var(--glow-x, 50%) 120%, rgba(255, 158, 44, 0.0), transparent 60%);
+      pointer-events: none;
+      transition: background 0.2s ease;
+    }
+
+    .dial.tuned::after {
+      background: radial-gradient(ellipse at var(--glow-x, 50%) 120%, rgba(255, 158, 44, 0.5), transparent 62%);
+    }
+
+    /* Frequency ticks + numbers are drawn by JS into this layer */
+    .scale {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 10px;
+      height: 46px;
+      pointer-events: none;
+    }
+
+    .tick {
+      position: absolute;
+      top: 0;
+      width: 1px;
+      background: rgba(74, 47, 28, 0.55);
+    }
+
+    .tick.major {
+      height: 18px;
+      width: 2px;
+      background: rgba(74, 47, 28, 0.8);
+    }
+
+    .tick.minor {
+      height: 9px;
+    }
+
+    .tick-label {
+      position: absolute;
+      top: 22px;
+      transform: translateX(-50%);
+      font-family: "Oswald", sans-serif;
+      font-size: 0.62rem;
+      color: var(--ink-soft);
+    }
+
+    .band-label {
+      position: absolute;
+      right: 8px;
+      bottom: 6px;
+      font-family: "Oswald", sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+    }
+
+    /* The needle the visitor drags */
+    .needle {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      width: 3px;
+      margin-left: -1.5px;
+      background: linear-gradient(180deg, #ff5b2c, var(--amber));
+      box-shadow: 0 0 8px rgba(255, 90, 44, 0.9), 0 0 2px #fff;
+      border-radius: 2px;
+      left: 50%;
+      pointer-events: none;
+    }
+
+    .needle::after {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      width: 11px;
+      height: 11px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffd9a3, #ff5b2c 70%);
+      box-shadow: 0 0 8px rgba(255, 90, 44, 0.8);
+    }
+
+    /* Readout + controls below the dial */
+    .radio-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+      gap: 14px;
+    }
+
+    .readout {
+      font-family: "Oswald", sans-serif;
+      background: #20140c;
+      color: var(--amber);
+      padding: 6px 12px;
+      border-radius: 4px;
+      letter-spacing: 0.12em;
+      font-size: 0.92rem;
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.8);
+      text-shadow: 0 0 8px rgba(255, 158, 44, 0.7);
+      min-width: 124px;
+      text-align: center;
+    }
+
+    .readout .status {
+      display: block;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: var(--brass-light);
+      text-shadow: none;
+    }
+
+    /* Brass volume-style knob, doubles as the audio on/off */
+    .knob {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      flex: none;
+      cursor: pointer;
+      background:
+        radial-gradient(circle at 38% 32%, #e8cd92, var(--brass) 60%, #5c4625);
+      border: 2px solid #3a2c16;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.4);
+      position: relative;
+    }
+
+    .knob::after {
+      /* pointer line on the knob */
+      content: "";
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      width: 2px;
+      height: 14px;
+      background: #3a2c16;
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+
+    .knob .knob-label {
+      position: absolute;
+      bottom: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: "Oswald", sans-serif;
+      font-size: 0.55rem;
+      letter-spacing: 0.12em;
+      color: var(--brass-light);
+      white-space: nowrap;
+    }
+
+    /* ===================================================================
+     GIFT CARD — styled like a ham radio "QSL card" (the confirmation
+     postcards operators mail one another). The actual code sits in a
+     glowing readout with a one-click copy button.
+     =================================================================== */
+    .qsl {
+      max-width: 460px;
+      margin: 0 auto;
+      background:
+        linear-gradient(180deg, #fff7e6, var(--cream) 55%, var(--cream-deep));
+      border: 2px solid var(--wood);
+      border-radius: 6px;
+      padding: 22px 24px 24px;
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.7) inset,
+        0 10px 22px rgba(0, 0, 0, 0.35);
+      position: relative;
+    }
+
+    .qsl-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1px dashed var(--brass);
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+    }
+
+    .qsl-call {
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      font-size: 1.15rem;
+      color: var(--wood);
+    }
+
+    .qsl-tag {
+      font-family: "Oswald", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.62rem;
+      color: var(--ink-soft);
+    }
+
+    .qsl p.qsl-line {
+      margin: 0 0 16px;
+      font-size: 0.98rem;
+      color: var(--ink-soft);
+    }
+
+    .qsl-code-row {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    /* The code itself — same amber-on-black "dial readout" look as the radio */
+    .gift-code {
+      flex: 1;
+      font-family: "Oswald", sans-serif;
+      background: #20140c;
+      color: var(--amber);
+      padding: 12px 14px;
+      border-radius: 4px;
+      letter-spacing: 0.16em;
+      font-size: 1.05rem;
+      text-align: center;
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.8);
+      text-shadow: 0 0 8px rgba(255, 158, 44, 0.7);
+      user-select: all;
+      /* tap selects the whole code */
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      flex: none;
+      font-family: "Oswald", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.74rem;
+      color: var(--cream);
+      cursor: pointer;
+      border: 2px solid #3a2c16;
+      border-radius: 4px;
+      padding: 0 16px;
+      background:
+        radial-gradient(circle at 38% 25%, #e8cd92, var(--brass) 65%, #5c4625);
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+      transition: filter 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      filter: brightness(1.08);
+    }
+
+    .copy-btn:active {
+      filter: brightness(0.92);
+    }
+
+    .qsl-note {
+      margin: 14px 0 0;
+      font-size: 0.82rem;
+      font-style: italic;
+      color: var(--ink-soft);
+      text-align: center;
+    }
+
+    .qsl-redeem {
+      color: var(--wood);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid var(--brass);
+    }
+
+    /* ===================================================================
+     LIGHTBOX — click a photo to view it large in the foreground.
+     =================================================================== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: none;
+      /* toggled to flex when open */
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(20, 12, 6, 0.92);
+      -webkit-backdrop-filter: blur(2px);
+      backdrop-filter: blur(2px);
+      cursor: zoom-out;
+      /* clicking the backdrop closes it */
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox figure {
+      margin: 0;
+      max-width: 92vw;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: default;
+    }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 84vh;
+      object-fit: contain;
+      border: 6px solid var(--cream);
+      border-radius: 4px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
+      background: var(--cream);
+    }
+
+    .lightbox figcaption {
+      color: var(--cream-deep);
+      font-style: italic;
+      font-size: 0.95rem;
+      margin-top: 12px;
+      text-align: center;
+      min-height: 1.2em;
+    }
+
+    /* The brass "X" close button */
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 2px solid #3a2c16;
+      cursor: pointer;
+      font-family: "Oswald", sans-serif;
+      font-size: 1.5rem;
+      line-height: 1;
+      color: #3a2c16;
+      background:
+        radial-gradient(circle at 38% 30%, #e8cd92, var(--brass) 62%, #5c4625);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.5);
+      transition: filter 0.15s ease, transform 0.15s ease;
+    }
+
+    .lightbox-close:hover {
+      filter: brightness(1.1);
+      transform: rotate(90deg);
+    }
+
+    /* ===================================================================
+     VIDEO — styled like a little vintage TV console / cabinet screen.
+     =================================================================== */
+    .tv {
+      max-width: 640px;
+      margin: 0 auto;
+      background:
+        linear-gradient(180deg, var(--wood-light), var(--wood) 60%, var(--wood-dark));
+      border-radius: 14px 14px 10px 10px;
+      padding: 18px 18px 16px;
+      border: 2px solid #2e1d11;
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.12),
+        inset 0 -6px 14px rgba(0, 0, 0, 0.5),
+        0 16px 34px rgba(0, 0, 0, 0.45);
+    }
+
+    /* The screen itself — also the placeholder until a video is added */
+    .tv-screen {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 3px solid #1a1109;
+      background:
+        radial-gradient(ellipse at 50% 40%, #3a2c1f, #1c130c 75%);
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .tv-screen video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Placeholder content shown when there's no video yet */
+    .tv-placeholder {
+      padding: 24px;
+      color: var(--cream-deep);
+    }
+
+    .tv-placeholder .tv-eye {
+      font-size: 2.4rem;
+      margin-bottom: 8px;
+      filter: drop-shadow(0 0 10px rgba(255, 158, 44, 0.5));
+    }
+
+    .tv-placeholder .tv-line {
+      font-family: "Oswald", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.82rem;
+      color: var(--amber);
+      text-shadow: 0 0 10px rgba(255, 158, 44, 0.5);
+    }
+
+    .tv-placeholder .tv-sub {
+      font-style: italic;
+      font-size: 0.86rem;
+      color: var(--cream-deep);
+      margin-top: 6px;
+      opacity: 0.85;
+    }
+
+    /* faint scanlines for old-TV flavor */
+    .tv-screen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(0deg,
+          rgba(0, 0, 0, 0.18) 0px,
+          rgba(0, 0, 0, 0.18) 1px,
+          rgba(255, 255, 255, 0.015) 3px,
+          rgba(0, 0, 0, 0.00) 4px);
+    }
+
+    /* little control strip under the screen */
+    .tv-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      padding: 0 4px;
+    }
+
+    .tv-brand {
+      font-family: "Oswald", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      font-size: 0.72rem;
+      color: var(--brass-light);
+    }
+
+    .tv-dials {
+      display: flex;
+      gap: 10px;
+    }
+
+    .tv-dials span {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 32%, #e8cd92, var(--brass) 60%, #5c4625);
+      border: 1px solid #2e1d11;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--cream-deep);
+      font-size: 0.82rem;
+      font-style: italic;
+      opacity: 0.8;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 480px) {
+      .radio-bottom {
+        flex-wrap: wrap;
+      }
+
+      .readout {
+        order: 2;
+        flex: 1;
+      }
+    }
+
+    /* Respect users who prefer no motion */
+    @media (prefers-reduced-motion: reduce) {
+
+      .lamp,
+      .tune-hint {
+        animation: none;
+      }
+
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <!-- ============================== HEADER ============================== -->
+    <header class="plate">
+      <p class="eyebrow">On The Air</p>
+      <h1>Dad &amp; Grandpa</h1>
+      <p class="sub">Tinkerer &bull; Radio Operator &bull; 3D Printing Extraordinaire</p>
+      <div class="lamps"><span class="lamp"></span><span class="lamp"></span></div>
+    </header>
+
+    <!-- ============================== VIDEO =============================== -->
+    <!--
+      The video (you + your daughter) lives in the "video/" folder:
+        - video/our-message.mp4  — H.264 MP4, plays in every browser
+        - video/poster.jpg       — the still shown before it plays
+      The original iPhone clip (video/IMG_1394.MOV) is kept untouched as a
+      backup; the page uses the converted .mp4 because some browsers can't
+      play the .MOV's HEVC format. To use a new video later, just replace
+      our-message.mp4 (and poster.jpg) with the same file names.
+    -->
+    <section class="panel">
+      <h2 class="section-title">A Message For You</h2>
+      <div class="tv">
+        <div class="tv-screen">
+          <video controls playsinline preload="metadata" poster="video/poster.jpg">
+            <source src="video/our-message.mp4" type="video/mp4" />
+            Your browser can't play this video.
+          </video>
+        </div>
+        <div class="tv-controls">
+          <span class="tv-brand">Heritage &middot; Console TV</span>
+          <span class="tv-dials"><span></span><span></span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== PHOTOS ============================== -->
+    <section class="panel">
+      <h2 class="section-title">The Gallery</h2>
+
+      <!--
+      PHOTO GRID. Each <figure> is one photo. The real photos live in the
+      "photos/" folder. To add a caption, just type it between the
+      <figcaption>…</figcaption> tags (they're empty now). To add or remove
+      a photo, copy or delete one <figure> block. To reorder, move the blocks.
+      Click any photo on the page to see it full-size.
+    -->
+      <div class="gallery">
+
+        <figure class="photo"><img src="photos/dad-01.jpg" alt="Dad" loading="lazy" />
+          <figcaption></figcaption>
+        </figure>
+        <figure class="photo"><img src="photos/dad-02.jpg" alt="Dad" loading="lazy" />
+          <figcaption></figcaption>
+        </figure>
+        <figure class="photo"><img src="photos/dad-03.jpg" alt="Dad" loading="lazy" />
+          <figcaption></figcaption>
+        </figure>
+        <figure class="photo"><img src="photos/dad-04.jpg" alt="Dad" loading="lazy" />
+          <figcaption></figcaption>
+        </figure>
+        <figure class="photo"><img src="photos/dad-05.jpg" alt="Dad" loading="lazy" />
+          <figcaption></figcaption>
+        </figure>
+        <figure class="photo"><img src="photos/dad-06.jpg" alt="Dad" loading="lazy" />
+          <figcaption></figcaption>
+        </figure>
+        <figure class="photo"><img src="photos/dad-07.jpg" alt="Dad" loading="lazy" />
+          <figcaption></figcaption>
+        </figure>
+        <figure class="photo"><img src="photos/dad-08.jpg" alt="Dad" loading="lazy" />
+          <figcaption></figcaption>
+        </figure>
+        <figure class="photo"><img src="photos/dad-09.jpg" alt="Dad" loading="lazy" />
+          <figcaption></figcaption>
+        </figure>
+        <figure class="photo"><img src="photos/dad-10.jpg" alt="Dad" loading="lazy" />
+          <figcaption></figcaption>
+        </figure>
+        <figure class="photo"><img src="photos/dad-11.jpg" alt="Dad" loading="lazy" />
+          <figcaption></figcaption>
+        </figure>
+        <figure class="photo"><img src="photos/dad-12.jpg" alt="Dad" loading="lazy" />
+          <figcaption></figcaption>
+        </figure>
+        <figure class="photo"><img src="photos/dad-13.jpg" alt="Dad" loading="lazy" />
+          <figcaption></figcaption>
+        </figure>
+        <figure class="photo"><img src="photos/dad-14.jpg" alt="Dad" loading="lazy" />
+          <figcaption></figcaption>
+        </figure>
+        <figure class="photo"><img src="photos/dad-15.jpg" alt="Dad" loading="lazy" />
+          <figcaption></figcaption>
+        </figure>
+        <figure class="photo"><img src="photos/dad-16.jpg" alt="Dad" loading="lazy" />
+          <figcaption></figcaption>
+        </figure>
+        <figure class="photo"><img src="photos/dad-17.jpg" alt="Dad" loading="lazy" />
+          <figcaption></figcaption>
+        </figure>
+        <figure class="photo"><img src="photos/dad-18.jpg" alt="Dad" loading="lazy" />
+          <figcaption></figcaption>
+        </figure>
+        <figure class="photo"><img src="photos/dad-19.jpg" alt="Dad" loading="lazy" />
+          <figcaption></figcaption>
+        </figure>
+        <figure class="photo"><img src="photos/dad-20.jpg" alt="Dad" loading="lazy" />
+          <figcaption></figcaption>
+        </figure>
+        <figure class="photo"><img src="photos/dad-21.jpg" alt="Dad" loading="lazy" />
+          <figcaption></figcaption>
+        </figure>
+        <figure class="photo"><img src="photos/grandkid-01.jpg" alt="Grandpa &amp; grandkid" loading="lazy" />
+          <figcaption></figcaption>
+        </figure>
+
+      </div>
+    </section>
+
+    <!-- ============================== ABOUT ============================== -->
+    <section class="panel">
+      <h2 class="section-title">A Few Words</h2>
+      <div class="plaque">
+        <h3>For You, Dad</h3>
+        <!--
+        >>> WRITE YOUR PERSONAL NOTE HERE <<<
+        Replace the placeholder paragraph below with whatever you'd like
+        to say. Keep it as long or short as you want.
+      -->
+        <p>
+          Hi dad! I hope you enjoy this electronic Father's Day card. Thank you for being
+          a great dad and grandpa. Veronica and I love you very much and Veronica thinks
+          you are so cool. She appreciates all the fun places you take her, and I appreciate
+          all the help you give us when you visit. Come back to Madison soon!
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================== GIFT CARD ============================= -->
+    <!--
+    eBay gift card, dressed up as a QSL card. The actual code is NOT on this
+    public page (anyone could read it) — it's emailed separately. This block
+    just points him to his inbox.
+  -->
+    <section class="panel">
+      <h2 class="section-title">A Little Something for the Parts Bin</h2>
+      <div class="qsl">
+        <div class="qsl-head">
+          <span class="qsl-call">eBay Gift Card</span>
+          <span class="qsl-tag">Confirmed &middot; QSL</span>
+        </div>
+        <p class="qsl-line">
+          For the next antenna build, that tube you've been hunting, or
+          whatever catches your eye. Happy hunting, OM.
+        </p>
+        <div class="qsl-code-row">
+          <span class="gift-code">&#128229;&nbsp; Check your inbox</span>
+        </div>
+        <p class="qsl-note">
+          The code is waiting in your email &mdash; redeem at
+          <a class="qsl-redeem" href="https://www.ebay.com/redeem" target="_blank"
+            rel="noopener">ebay.com/redeem</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================== EASTER EGG ============================ -->
+    <!--
+    Hidden radio tuner. Styled as a small decorative set so it reads as
+    part of the room, not a "feature." Drag or click the dial to tune.
+    Hidden stations play songs when the needle lands on them.
+
+    The songs live in the "audio/" folder and are wired up in the
+    STATIONS list inside the <script> below — edit them there.
+  -->
+    <section class="panel">
+      <h2 class="section-title">The Workbench Set</h2>
+      <div class="radio-wrap">
+        <div class="radio" id="radio">
+          <div class="radio-top">
+            <span class="radio-brand">Heritage &middot; Model 21</span>
+            <span class="tune-hint">&laquo; tune me &raquo;</span>
+          </div>
+
+          <div class="dial" id="dial" role="slider" aria-label="Radio tuner" aria-valuemin="530" aria-valuemax="1600"
+            aria-valuenow="1065" tabindex="0">
+            <div class="scale" id="scale"></div>
+            <div class="needle" id="needle"></div>
+            <span class="band-label">AM &middot; kHz</span>
+          </div>
+
+          <div class="radio-bottom">
+            <div class="knob" id="knob" title="Power / sound" role="button" tabindex="0" aria-label="Toggle sound">
+              <span class="knob-label">SOUND</span>
+            </div>
+            <div class="readout" id="readout">
+              1065 kHz
+              <span class="status" id="status">— static —</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>Built with love in the computer room. 73's.</footer>
+
+  </div>
+
+  <!-- Lightbox overlay: shows a clicked photo full-size. Built once, reused. -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close">&times;</button>
+    <figure>
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCap"></figcaption>
+    </figure>
+  </div>
+
+  <script>
+    /* =====================================================================
+       HIDDEN RADIO TUNER
+       ---------------------------------------------------------------------
+       - Drag (or click, or use arrow keys) on the dial to move the needle.
+       - White-noise static plays while tuning between stations (Web Audio,
+         so there's no static file to ship).
+       - Three hidden stations: when the needle settles close enough to a
+         station's frequency, its song fades in.
+    
+       >>> YOUR SONG FILES <<<  Edit the `src` values just below.
+       ===================================================================== */
+
+    // Tunable AM band (kHz). Just affects the dial labels/feel.
+    const FREQ_MIN = 530;
+    const FREQ_MAX = 1600;
+
+    // The hidden stations, spread across the dial. `freq` = where on the
+    // dial it lives, `src` = the audio file, `call` = a little station ID,
+    // `title` = what shows in the readout when you tune it in.
+    // To add/remove a song, add/remove a line (give it a unique freq).
+    const STATIONS = [
+      { freq: 560, src: "audio/barbara-ann.mp3", call: "WDAD", title: "Barbara Ann" },
+      { freq: 700, src: "audio/johnny-b-goode.mp3", call: "KROK", title: "Johnny B. Goode" },
+      { freq: 840, src: "audio/yakety-yak.mp3", call: "WYAK", title: "Yakety Yak" },
+      { freq: 980, src: "audio/sweet-caroline.mp3", call: "KCRL", title: "Sweet Caroline" },
+      { freq: 1120, src: "audio/sharp-dressed-man.mp3", call: "WZZT", title: "Sharp Dressed Man" },
+      { freq: 1260, src: "audio/bang-the-drum-all-day.mp3", call: "WPAK", title: "Bang the Drum All Day" },
+      { freq: 1400, src: "audio/packer-polka.mp3", call: "WGBP", title: "Packer Polka" },
+      { freq: 1540, src: "audio/houston-oilers-fight-song.mp3", call: "WHOU", title: "Oilers Fight Song" },
+    ];
+
+    // How close (in kHz) the needle must be to "lock" a station.
+    const LOCK_WINDOW = 22;
+
+    const dial = document.getElementById("dial");
+    const needle = document.getElementById("needle");
+    const scale = document.getElementById("scale");
+    const readout = document.getElementById("readout");
+    const status = document.getElementById("status");
+    const knob = document.getElementById("knob");
+
+    let freq = 1065;          // current tuned frequency
+    let soundOn = false;      // sound starts OFF until the user opts in
+    let audioCtx = null;      // Web Audio context (created on first interaction)
+    let noiseNode = null;     // looping white-noise source
+    let noiseGain = null;     // gain we ride up/down for the static
+    const players = new Map();// freq -> { el: <audio>, gain: 0..1 }
+
+    /* ---------- draw the dial scale (ticks + numbers) ---------- */
+    (function drawScale() {
+      for (let f = FREQ_MIN; f <= FREQ_MAX; f += 10) {
+        const pct = (f - FREQ_MIN) / (FREQ_MAX - FREQ_MIN) * 100;
+        const major = (f % 100 === 0) || f === FREQ_MIN;
+        const tick = document.createElement("div");
+        tick.className = "tick " + (major ? "major" : "minor");
+        tick.style.left = pct + "%";
+        scale.appendChild(tick);
+        if (major) {
+          const lbl = document.createElement("span");
+          lbl.className = "tick-label";
+          lbl.style.left = pct + "%";
+          lbl.textContent = Math.round(f / 10); // AM dials read "68", "100", etc.
+          scale.appendChild(lbl);
+        }
+      }
+    })();
+
+    /* ---------- Web Audio: lazily build the static generator ---------- */
+    function ensureAudio() {
+      if (audioCtx) return;
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+      // 2 seconds of looping white noise
+      const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * 2, audioCtx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * 0.5;
+
+      noiseNode = audioCtx.createBufferSource();
+      noiseNode.buffer = buf;
+      noiseNode.loop = true;
+
+      // A gentle low-pass keeps it as a warm "hiss," not harsh.
+      const lp = audioCtx.createBiquadFilter();
+      lp.type = "lowpass";
+      lp.frequency.value = 4200;
+
+      noiseGain = audioCtx.createGain();
+      noiseGain.gain.value = 0;
+
+      noiseNode.connect(lp).connect(noiseGain).connect(audioCtx.destination);
+      noiseNode.start();
+
+      // Prepare an <audio> element per station (created now, played on lock).
+      STATIONS.forEach((st) => {
+        const el = new Audio();
+        el.src = st.src;          // <-- your song file
+        el.loop = true;
+        el.preload = "none";
+        el.volume = 0;
+        players.set(st.freq, { el, gain: 0 });
+      });
+    }
+
+    /* ---------- find the nearest station within the lock window ---------- */
+    function nearestStation(f) {
+      let best = null, bestDist = Infinity;
+      for (const st of STATIONS) {
+        const d = Math.abs(st.freq - f);
+        if (d < bestDist) { bestDist = d; best = st; }
+      }
+      return bestDist <= LOCK_WINDOW ? { station: best, dist: bestDist } : null;
+    }
+
+    /* ---------- the core mixing logic, runs whenever freq changes ------- */
+    function updateAudio() {
+      if (!soundOn || !audioCtx) return;
+      const lock = nearestStation(freq);
+      const now = audioCtx.currentTime;
+
+      // Static is loud off-station, quiet (but never fully gone) on-station.
+      let staticLevel = 0.18;
+      if (lock) {
+        // closer to center => clearer signal => less static
+        const closeness = 1 - lock.dist / LOCK_WINDOW;   // 0..1
+        staticLevel = 0.18 * (1 - closeness) * (1 - closeness);
+      }
+      noiseGain.gain.setTargetAtTime(staticLevel, now, 0.08);
+
+      // Ride each station's song volume based on how locked-in we are.
+      players.forEach(({ el }, f) => {
+        const isThis = lock && lock.station.freq === f;
+        const target = isThis ? (1 - lock.dist / LOCK_WINDOW) : 0;
+        if (target > 0.02 && el.paused) {
+          el.play().catch(() => {/* autoplay/file missing — stay silent */ });
+        } else if (target <= 0.02 && !el.paused) {
+          el.pause();
+        }
+        // smooth the element volume toward target
+        fade(el, Math.max(0, Math.min(1, target)));
+      });
+    }
+
+    // Simple per-element volume smoothing
+    const fadeTimers = new Map();
+    function fade(el, target) {
+      if (fadeTimers.has(el)) clearInterval(fadeTimers.get(el));
+      const t = setInterval(() => {
+        const diff = target - el.volume;
+        if (Math.abs(diff) < 0.04) { el.volume = target; clearInterval(t); fadeTimers.delete(el); return; }
+        try { el.volume = Math.max(0, Math.min(1, el.volume + diff * 0.25)); }
+        catch (e) { clearInterval(t); }
+      }, 40);
+      fadeTimers.set(el, t);
+    }
+
+    /* ---------- visual + readout update ---------- */
+    function render() {
+      const pct = (freq - FREQ_MIN) / (FREQ_MAX - FREQ_MIN);
+      needle.style.left = (pct * 100) + "%";
+      dial.style.setProperty("--glow-x", (pct * 100) + "%");
+
+      const lock = nearestStation(freq);
+      dial.classList.toggle("tuned", !!lock);
+      dial.setAttribute("aria-valuenow", Math.round(freq));
+
+      readout.childNodes[0].nodeValue = Math.round(freq) + " kHz ";
+      if (lock) {
+        status.textContent = lock.station.title + " ♪";
+      } else {
+        status.textContent = soundOn ? "— static —" : "— silent —";
+      }
+    }
+
+    /* ---------- pointer / drag handling on the dial ---------- */
+    function setFreqFromX(clientX) {
+      const rect = dial.getBoundingClientRect();
+      let pct = (clientX - rect.left) / rect.width;
+      pct = Math.max(0, Math.min(1, pct));
+      freq = FREQ_MIN + pct * (FREQ_MAX - FREQ_MIN);
+      render();
+      updateAudio();
+    }
+
+    let dragging = false;
+    dial.addEventListener("pointerdown", (e) => {
+      ensureAudio();
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      dragging = true;
+      dial.setPointerCapture(e.pointerId);
+      setFreqFromX(e.clientX);
+    });
+    dial.addEventListener("pointermove", (e) => { if (dragging) setFreqFromX(e.clientX); });
+    dial.addEventListener("pointerup", () => { dragging = false; });
+    dial.addEventListener("pointercancel", () => { dragging = false; });
+
+    // Keyboard tuning (accessibility): arrow keys nudge the needle.
+    dial.addEventListener("keydown", (e) => {
+      const step = e.shiftKey ? 1 : 10;
+      if (e.key === "ArrowLeft" || e.key === "ArrowDown") { freq = Math.max(FREQ_MIN, freq - step); }
+      else if (e.key === "ArrowRight" || e.key === "ArrowUp") { freq = Math.min(FREQ_MAX, freq + step); }
+      else return;
+      e.preventDefault();
+      ensureAudio();
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      render();
+      updateAudio();
+    });
+
+    /* ---------- the knob toggles sound on/off ---------- */
+    function toggleSound() {
+      ensureAudio();
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      soundOn = !soundOn;
+      knob.style.filter = soundOn ? "brightness(1.15)" : "brightness(0.8)";
+      if (!soundOn) {
+        // silence everything
+        if (noiseGain) noiseGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.05);
+        players.forEach(({ el }) => { fade(el, 0); el.pause(); });
+      }
+      render();
+      updateAudio();
+    }
+    knob.addEventListener("click", toggleSound);
+    knob.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleSound(); }
+    });
+
+    // First paint
+    render();
+
+    /* ---------- photo lightbox: click a photo to view it full-size ------- */
+    (function () {
+      const box = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lightboxImg");
+      const lbCap = document.getElementById("lightboxCap");
+      const close = document.getElementById("lightboxClose");
+      const gallery = document.querySelector(".gallery");
+      if (!box || !gallery) return;
+
+      function open(img, caption) {
+        lbImg.src = img.currentSrc || img.src;
+        lbImg.alt = img.alt || "";
+        lbCap.textContent = caption || "";
+        box.classList.add("open");
+        document.body.style.overflow = "hidden";   // freeze background scroll
+        close.focus();
+      }
+      function hide() {
+        box.classList.remove("open");
+        lbImg.src = "";
+        document.body.style.overflow = "";
+      }
+
+      // Open when any gallery photo is clicked
+      gallery.addEventListener("click", (e) => {
+        const img = e.target.closest("figure.photo img");
+        if (!img) return;
+        const cap = img.parentElement.querySelector("figcaption");
+        open(img, cap ? cap.textContent.trim() : "");
+      });
+
+      // Close: the X button, clicking the backdrop, or pressing Escape
+      close.addEventListener("click", hide);
+      box.addEventListener("click", (e) => {
+        if (e.target === box) hide();   // backdrop only, not the photo
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && box.classList.contains("open")) hide();
+      });
+    })();
+  </script>
+</body>
+
+</html>
